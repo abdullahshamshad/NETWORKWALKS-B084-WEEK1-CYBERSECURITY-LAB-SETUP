@@ -203,3 +203,40 @@ During Week 3 of the cybersecurity internship, I audited and recovered passwords
 * **Predictable Password Patterns:** Common dictionary words (`password1`, `good-luck`) and keyboard-walk sequences (`1qaz2wsx`) are cracked within seconds once a document's hash is extracted.
 * **Defense-in-Depth:** Organizations should enforce strong passphrase policies (14+ random characters) on sensitive PDFs and avoid reusing predictable patterns across internal documents.
 
+# Mediroza General Hospital — Black-Box Penetration Testing Report (Week 4)
+
+**Internship:** Networkwalks Academy — Cybersecurity Internship (Week 4 Project)  
+**Assessor:** Abdullah Shamshad  
+**Target:** `https://medirozahospital.com`  
+**Assessment Type:** Authorized Black-Box Penetration Test  
+**Date:** November 27, 2026  
+
+---
+
+## Engagement Overview
+An authorized black-box penetration test was conducted against **Mediroza General Hospital** (`https://medirozahospital.com`) to identify security vulnerabilities, demonstrate real-world exploitation impact, and provide actionable remediation steps.
+
+### Summary of Key Findings
+| Milestone | Vulnerability / Finding | Severity | Impact |
+| :--- | :--- | :---: | :--- |
+| **M1 — Initial Access** | SQL Injection Authentication Bypass (`/patient/login.php`) | **CRITICAL** | Bypassed login using `admin' --` and accessed confidential patient lab reports |
+| **M2 — Data Extraction** | Weak PDF Encryption Passwords (`patient_report_1..3.pdf`) | **HIGH** | Cracked all 3 PDFs (`123456`, `password`, `!@#$%^&`) using `pdf2john` & `pdfcrack` |
+| **M3 — Critical Exposure** | Metadata Leakage & Exposed SQL Backup (`/old/mediroza_db_backup_2019.sql`) | **CRITICAL** | Extracted 30 staff salary/PII records and all 10 hospital shareholder records |
+
+---
+
+## Tools & Methodology
+* **Reconnaissance & Enumeration:** `whatweb`, `curl`, `gobuster`
+* **Exploitation:** Manual SQL Injection (`mysqli` error-based & auth bypass)
+* **Cryptographic Analysis:** `pdf2john`, `pdfcrack` (`rockyou.txt`), `qpdf`
+* **Forensics & Data Extraction:** `exiftool`, SQL dump analysis
+
+---
+
+## Deliverable
+* Full Penetration Testing Report (with complete PoC screenshots & remediation plan):  
+  `Mediroza_General_Hospital_Pentest_Report_Abdullah_Shamshad.docx`
+
+> **Disclaimer:** All testing activities were strictly conducted within authorized scope for educational and defensive security assessment purposes under explicit written permission from Networkwalks Academy.
+* **Full Penetration Testing Report (PDF):** [View Complete Pentest Report](./Mediroza_General_Hospital_Pentest_Report_Abdullah_Shamshad.pdf)
+
